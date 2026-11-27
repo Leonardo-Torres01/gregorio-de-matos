@@ -4,94 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poesia de Gregório de Matos</title>
+<meta name="theme-color" content="#100C07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23100C07'/%3E%3Cpath transform='translate(4 4)' d='M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z' fill='none' stroke='%23C8962E' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital@1&display=swap" rel="stylesheet">
-<style>
-/* VOICE clean app-like landing page, as in the person's reference
-   IDEA a study planner board: each part of the work is a task card in a column
-   PICTURE columns of white cards gliding sideways in an endless loop
-   COLOUR near-black ground with a teal-green glow, white cards, bright square icons, lavender pills
-   TYPE Inter throughout, Lora italic for the poems
-   LAYOUT centred title and pill button, card board under it, full texts in white panels below; one column on phones */
-:root{color-scheme:dark;--bg:#040807;--verde:#0f7a6c;--verde2:#0b5a50;--ink:#14191a;--cinza:#5f6b6a;--borda:#e7ecea;--lilas:#efeaff;--lilas-t:#5b3fd1;--claro:#e9f3f1;--fraco:#9fbab5}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:#fff;font:17px/1.6 'Inter',system-ui,sans-serif;overflow-x:clip}
-.brilho{background:radial-gradient(120% 80% at 50% 0%,#12806f 0%,#0c5f54 30%,#073c35 52%,var(--bg) 82%)}
-a{color:inherit}
-.barra{display:flex;align-items:center;gap:10px;padding:16px max(4vw,16px);font-weight:500;font-size:16px}
-.barra svg{width:20px;height:20px}
-.heroi{text-align:center;padding:clamp(36px,7vw,80px) max(4vw,16px) 36px}
-.heroi .logo{width:44px;height:44px;margin:0 auto 18px;display:block}
-h1{font:600 clamp(38px,6.4vw,64px)/1.05 'Inter',sans-serif;letter-spacing:-.025em;margin:0 auto 14px;max-width:16ch;text-wrap:balance}
-.sub{margin:0 auto 26px;max-width:52ch;color:#d4ece7;font-size:17px}
-.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#fff;color:#0d1211;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 6px 18px -8px rgb(0 0 0 / .5)}
-.pilula:hover{background:#eef6f4}
-.pilula:focus-visible,.card:focus-visible{outline:3px solid #7ff0d8;outline-offset:3px}
-.quadro{padding-bottom:28px}
-.faixa{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.faixa{touch-action:pan-y;cursor:grab}
-.faixa.arrastando{cursor:grabbing}
-.trilho{display:flex;width:max-content;will-change:transform}
-.jogo{display:flex;gap:16px;padding-right:16px;align-items:flex-start}
-.coluna{width:256px;flex:none;background:rgb(255 255 255 / .09);border:1px solid rgb(255 255 255 / .08);border-radius:14px;padding:10px;display:grid;gap:10px}
-.coluna h2{margin:2px 4px 0;font-size:14px;font-weight:500;color:#cfe7e2}
-.card{appearance:none;border:0;text-align:left;font:inherit;width:100%;cursor:pointer;background:#fff;color:var(--ink);border-radius:12px;padding:12px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:2px 10px;box-shadow:0 1px 2px rgb(0 0 0 / .18);transition:transform .2s ease,box-shadow .2s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px rgb(0 0 0 / .5)}
-.ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;grid-row:1/3}
-.ico svg{width:17px;height:17px}
-.cmais{grid-column:2;grid-row:1;color:#9aa5a3;font-size:16px;line-height:1;letter-spacing:1px}
-.ctit{grid-column:1;font-weight:600;font-size:15px;line-height:1.25;margin-top:2px}
-.csub{grid-column:1/3;font-size:13px;line-height:1.35;color:var(--cinza)}
-.tags{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{font-size:13px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px;background:var(--lilas);color:var(--lilas-t);white-space:nowrap}
-.tag.v{background:#e3f6ee;color:#0d7a52}
-.tag.l{background:#fff1e6;color:#b4520e}
-.dica{text-align:center;margin:16px 0 0;font-size:15px;color:var(--fraco);padding-inline:16px}
-.trabalho{padding:clamp(40px,6vw,80px) max(4vw,16px) 40px}
-.grupo{max-width:880px;margin:0 auto clamp(36px,5vw,60px)}
-.grupo>h2{font:600 clamp(28px,3.6vw,38px)/1.1 'Inter',sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.grupo>h2:focus{outline:none}
-.grupo>.deck{margin:0 0 20px;color:var(--fraco)}
-.texto{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3.6vw,34px);margin-bottom:16px;scroll-margin-top:24px}
-.texto.alvo{animation:alvo 1.6s ease}
-@keyframes alvo{0%{box-shadow:0 0 0 0 rgb(127 240 216 / .9)}30%{box-shadow:0 0 0 6px rgb(127 240 216 / .7)}100%{box-shadow:0 0 0 0 rgb(127 240 216 / 0)}}
-.tcab{margin-bottom:6px}
-.tcab h3{margin:0 0 2px;font-size:clamp(21px,2.6vw,26px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
-.tcab p{margin:0;font-size:15px;color:var(--cinza)}
-.corpo p{margin:.85em 0}
-.corpo h4{font-size:19px;font-weight:600;margin:1.4em 0 .2em;color:#0b5a50}
-.corpo>*{max-width:68ch}
-.duas{display:grid;gap:4px 36px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-.duas>*{max-width:none}
-.poema{margin:1em 0;padding:16px 18px;background:var(--claro);border-radius:12px;font:italic 18px/1.6 'Lora',Georgia,serif}
-.poema p{margin:0 0 .9em}
-.poema p:last-child{margin:0}
-.fonte,.vocab{font-size:15px;color:var(--cinza)}
-.esc{font-size:17px;word-spacing:.2em;padding:8px 12px;background:var(--claro);border-radius:8px;overflow-wrap:anywhere}
-.ref p{padding-left:1.4em;text-indent:-1.4em;overflow-wrap:anywhere;font-size:16px}
-.ref a{color:#0b5a50}
-.voltar{display:inline-block;margin-top:14px;font-size:15px;color:#0b5a50;font-weight:500}
-footer{border-top:1px solid rgb(255 255 255 / .1);padding:24px max(4vw,16px) 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;color:var(--fraco);font-size:15px;max-width:1240px;margin:0 auto}
-footer p{margin:0}
-@media(max-width:760px){.duas{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.coluna{width:232px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
 </head>
 <body>
-<div class="brilho">
-<header class="barra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></svg>Gregório de Matos</header>
+<div class="progresso" aria-hidden="true"><span></span></div>
+
+<div class="nave">
+<header class="barra"><span class="marca">Gregório de Matos</span></header>
 
 <section class="heroi">
-<svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></svg>
-<h1>A poesia de Gregório de Matos</h1>
+<span class="eco-heroi" aria-hidden="true">Barroco</span>
+<div class="heroi-txt">
+<h1><span class="l"><span>A poesia de</span></span> <span class="l l2"><span>Gregório de Matos</span></span></h1>
 <p class="sub">Trabalho de pesquisa sobre o maior poeta do Barroco brasileiro, com a análise de um soneto religioso e de um satírico.</p>
 <a class="pilula" href="#trabalho">Começar a leitura</a>
+</div>
+
+<div class="palco">
+<a class="folha f1" href="#poema-religioso" aria-label="Ir para o texto: 4.2 “A Jesus Cristo Nosso Senhor”">
+<span class="flut"><span class="tilt"><span class="papel" aria-hidden="true"><span class="prego"></span><span class="ftit">A Jesus Cristo Nosso Senhor</span><span class="fverso">Pequei, Senhor; mas não porque hei pecado,<br>Da vossa alta clemência me despido;<br>Porque, quanto mais tenho delinquido,<br>Vos tenho a perdoar mais empenhado.</span></span></span></span>
+<span class="chao" aria-hidden="true"></span>
+</a>
+<a class="folha f2" href="#poema-satirico" aria-label="Ir para o texto: 4.3 “À cidade da Bahia”">
+<span class="flut"><span class="tilt"><span class="papel" aria-hidden="true"><span class="prego"></span><span class="ftit">À cidade da Bahia</span><span class="fverso">Triste Bahia! ó quão dessemelhante<br>Estás e estou do nosso antigo estado!<br>Pobre te vejo a ti, tu a mi empenhado,<br>Rica te vi eu já, tu a mi abundante.</span></span></span></span>
+<span class="chao" aria-hidden="true"></span>
+</a>
+</div>
 </section>
 
-<div class="quadro">
+<div class="quadro" id="quadro">
 <div class="faixa"><div class="trilho" id="trilho"></div></div>
 <p class="dica">Passe o mouse para pausar ou arraste para os lados. Clique num card para ir direto ao texto.</p>
 </div>
@@ -100,8 +47,10 @@ footer p{margin:0}
 <main class="trabalho" id="trabalho">
 
 <div class="grupo">
+<header class="ghead">
 <h2>Introdução e contexto</h2>
 <p class="deck">Quem foi o poeta e como era o Brasil na época.</p>
+</header>
 <article class="texto" id="introducao" data-col="Abertura" data-titulo="Introdução" data-sub="Quem foi o poeta e o que vem aqui" data-icone="livro" data-cor="#16a36a">
 <div class="corpo">
 <p>Gregório de Matos nasceu em Salvador, nos anos 1600, e é considerado o primeiro grande poeta do Brasil. Escreveu poemas de amor, poemas religiosos e sátiras sobre a Bahia da época. Nada disso saiu em livro enquanto ele estava vivo. Os versos passavam de mão em mão, copiados em folhas soltas.</p>
@@ -119,8 +68,10 @@ footer p{margin:0}
 </div>
 
 <div class="grupo">
+<header class="ghead">
 <h2>2. Características do Barroco</h2>
 <p class="deck">O Barroco é o estilo do conflito e do exagero. Dá para reconhecer por algumas marcas.</p>
+</header>
 <article class="texto" id="dualismo" data-col="Características" data-titulo="Dualismo" data-sub="Ideias opostas brigando no texto" data-icone="balanca" data-cor="#7c4dff">
 <div class="corpo">
 <p>São ideias opostas brigando no mesmo texto. Fé contra razão, corpo contra alma, pecado contra perdão. A pessoa quer curtir a vida e ao mesmo tempo sente culpa.</p>
@@ -154,8 +105,10 @@ footer p{margin:0}
 </div>
 
 <div class="grupo">
+<header class="ghead">
 <h2>3. Gregório de Matos, o “Boca do Inferno”</h2>
 <p class="deck">Da Bahia para Coimbra, de volta a Salvador, depois Angola e Recife.</p>
+</header>
 <article class="texto" id="vida" data-col="O poeta" data-titulo="A vida do poeta" data-sub="Juiz, advogado e poeta temido" data-icone="pessoa" data-cor="#0f8f7f">
 <div class="corpo">
 <p>Gregório de Matos Guerra nasceu em Salvador, numa família rica. O pai era um fidalgo português, dono de engenho, e a mãe era baiana. O ano não é certo. A maioria das fontes fala em 1636, mas o Jornal da USP traz 1633.</p>
@@ -174,9 +127,11 @@ footer p{margin:0}
 </article>
 </div>
 
-<div class="grupo">
+<div class="grupo largo">
+<header class="ghead">
 <h2>4. Poesia religiosa e poesia satírica</h2>
 <p class="deck">Dois lados do mesmo poeta, e um soneto de cada um, transcrito e analisado.</p>
+</header>
 <article class="texto" id="vertentes" data-col="Os poemas" data-titulo="4.1 As duas vertentes" data-sub="O poeta que xinga e o que reza" data-icone="duas" data-cor="#7c4dff">
 <div class="corpo">
 <p><b>Poesia religiosa.</b> Aqui o eu lírico fala direto com Deus ou com Jesus. Ele sabe que pecou, sente culpa e pede perdão. O tom é sério. Mas ele não fica só chorando. Ele argumenta, tenta convencer Deus, e usa histórias da Bíblia para isso.</p>
@@ -184,19 +139,21 @@ footer p{margin:0}
 <p>Parece coisa de dois poetas diferentes, não parece? Mas é o mesmo homem. Xinga a cidade num poema e se ajoelha no outro. Isso é bem barroco.</p>
 </div>
 </article>
-<article class="texto" id="poema-religioso" data-col="Os poemas" data-titulo="4.2 “A Jesus Cristo Nosso Senhor”" data-sub="Soneto religioso, com análise" data-icone="cruz" data-cor="#e5484d" data-tag="Poema">
+<article class="texto obra" id="poema-religioso" data-eco="Pequei, Senhor" data-col="Os poemas" data-titulo="4.2 “A Jesus Cristo Nosso Senhor”" data-sub="Soneto religioso, com análise" data-icone="cruz" data-cor="#e5484d" data-tag="Poema">
 <div class="corpo duas">
-<div>
+<div class="poema-col">
 <blockquote class="poema">
 <p>Pequei, Senhor; mas não porque hei pecado,<br>Da vossa alta clemência me despido;<br>Porque, quanto mais tenho delinquido,<br>Vos tenho a perdoar mais empenhado.</p>
 <p>Se basta a vos irar tanto pecado,<br>A abrandar-vos sobeja um só gemido:<br>Que a mesma culpa, que vos há ofendido,<br>Vos tem para o perdão lisonjeado.</p>
 <p>Se uma ovelha perdida e já cobrada<br>Glória tal e prazer tão repentino<br>Vos deu, como afirmais na sacra história,</p>
 <p>Eu sou, Senhor, a ovelha desgarrada,<br>Cobrai-a; e não queirais, pastor divino,<br>Perder na vossa ovelha a vossa glória.</p>
 </blockquote>
+</div>
+<div class="analise">
+<div class="notas">
 <p class="fonte">(MATOS, Gregório de. <i>Obra poética</i>. 3. ed. Rio de Janeiro: Record, 1992.)</p>
 <p class="vocab">Vocabulário: <i>me despido</i> = me despeço, me afasto; <i>delinquido</i> = pecado, errado; <i>sobeja</i> = sobra, é mais que suficiente; <i>cobrada</i> = recuperada.</p>
 </div>
-<div>
 <h4>Aspectos temáticos</h4>
 <p>O poema fala de pecado e de perdão. O eu lírico admite que pecou, mas avisa que não vai desistir da misericórdia de Deus. Ele sente culpa e arrependimento. Só que também está confiante. O raciocínio dele é esperto: quanto maior o pecado, mais Deus pode mostrar que é bom. No fim ele vai mais longe e diz que, se não for perdoado, quem perde a glória é o próprio Deus. É humilde e atrevido ao mesmo tempo. A visão de mundo é a de alguém religioso, que acredita que só Deus pode salvar.</p>
 <h4>Aspectos formais</h4>
@@ -210,19 +167,21 @@ footer p{margin:0}
 </div>
 </div>
 </article>
-<article class="texto" id="poema-satirico" data-col="Os poemas" data-titulo="4.3 “À cidade da Bahia”" data-sub="Soneto satírico, com análise" data-icone="navio" data-cor="#ff6a1a" data-tag="Poema">
+<article class="texto obra" id="poema-satirico" data-eco="Triste Bahia!" data-col="Os poemas" data-titulo="4.3 “À cidade da Bahia”" data-sub="Soneto satírico, com análise" data-icone="navio" data-cor="#ff6a1a" data-tag="Poema">
 <div class="corpo duas">
-<div>
+<div class="poema-col">
 <blockquote class="poema">
 <p>Triste Bahia! ó quão dessemelhante<br>Estás e estou do nosso antigo estado!<br>Pobre te vejo a ti, tu a mi empenhado,<br>Rica te vi eu já, tu a mi abundante.</p>
 <p>A ti trocou-te a máquina mercante,<br>Que em tua larga barra tem entrado,<br>A mim foi-me trocando, e tem trocado,<br>Tanto negócio e tanto negociante.</p>
 <p>Deste em dar tanto açúcar excelente<br>Pelas drogas inúteis, que abelhuda<br>Simples aceitas do sagaz Brichote.</p>
 <p>Oh se quisera Deus que de repente<br>Um dia amanheceras tão sisuda<br>Que fora de algodão o teu capote!</p>
 </blockquote>
+</div>
+<div class="analise">
+<div class="notas">
 <p class="fonte">(MATOS, Gregório de. <i>Obra poética</i>. 3. ed. Rio de Janeiro: Record, 1992.)</p>
 <p class="vocab">Vocabulário: <i>dessemelhante</i> = diferente; <i>empenhado</i> = endividado; <i>máquina mercante</i> = os navios e o comércio; <i>barra</i> = entrada do porto; <i>drogas inúteis</i> = mercadorias sem valor, bugigangas; <i>abelhuda</i> = curiosa; <i>simples</i> = ingênua; <i>Brichote</i> = jeito de zombar do estrangeiro, principalmente do inglês; <i>sisuda</i> = séria, ajuizada; <i>capote</i> = casaco.</p>
 </div>
-<div>
 <h4>Aspectos temáticos</h4>
 <p>O poema fala da Bahia que ficou pobre. O eu lírico conversa com a cidade como se ela fosse uma pessoa. Compara o antes e o depois: os dois eram ricos, agora os dois estão mal. De quem é a culpa? Para ele, do comércio com os estrangeiros. A Bahia entrega açúcar bom e recebe bugiganga em troca, porque se deixa enganar. Dá para sentir tristeza, saudade e raiva no texto. No último terceto ele faz um desejo: que a cidade crie juízo e passe a usar um capote de algodão, quer dizer, que viva de um jeito simples, sem luxo importado. É uma visão pessimista. Para ele, antes era melhor, e os comerciantes estragaram tudo.</p>
 <h4>Aspectos formais</h4>
@@ -238,8 +197,10 @@ footer p{margin:0}
 </div>
 
 <div class="grupo">
+<header class="ghead">
 <h2>Conclusão e referências</h2>
 <p class="deck">O que a pesquisa mostrou e onde as informações foram buscadas.</p>
+</header>
 <article class="texto" id="conclusao" data-col="Fechamento" data-titulo="Conclusão" data-sub="O que a pesquisa mostrou" data-icone="check" data-cor="#16a36a">
 <div class="corpo">
 <p>Fazendo esta pesquisa, entendi por que Gregório de Matos é o nome mais lembrado do Barroco brasileiro. Os poemas dele mostram uma época em que as pessoas viviam divididas entre a fé e a vontade de aproveitar a vida. Mostram também a Bahia dos anos 1600, rica por causa do açúcar e cheia de problemas.</p>
@@ -258,121 +219,5 @@ footer p{margin:0}
 </article>
 </div>
 </main>
-
-
-<script>
-{
-const icones={
-livro:'<path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/>',
-igreja:'<path d="M12 2v4M10 4h4M5 21V11l7-5 7 5v10M10 21v-5h4v5M3 21h18"/>',
-balanca:'<path d="M12 3v17M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 20h8"/>',
-pena:'<path d="M20 4C11 4 5 10 4 20M20 4c0 8-6 12-12 12M15 9l-7 7"/>',
-lampada:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
-ampulheta:'<path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/>',
-brilho:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
-pessoa:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"/>',
-estrela:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-duas:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>',
-cruz:'<path d="M12 2v20M6 8h12"/>',
-navio:'<path d="M3 16l2 5h14l2-5zM12 3v13M12 4l7 9h-7M12 6l-5 7h5"/>',
-check:'<path d="M5 12l5 5 9-10"/>',
-lista:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'
-};
-const svgIcone=(nome,cor)=>{const escuro=cor==='#f5b800';return `<svg viewBox="0 0 24 24" fill="none" stroke="${escuro?'#2a2100':'#fff'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icones[nome]||icones.livro}</svg>`;};
-let rolando=null;
-function rolarAte(el,fim,margem=24){
-  if(rolando)cancelAnimationFrame(rolando);
-  const ini=window.scrollY;
-  const alvo=Math.max(0,Math.min(el.getBoundingClientRect().top+ini-margem,document.documentElement.scrollHeight-innerHeight));
-  const dist=alvo-ini;
-  const dur=Math.min(1600,Math.max(700,Math.abs(dist)*0.9));
-  const t0=performance.now();
-  const ease=p=>p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
-  const quadro=now=>{
-    const p=Math.min(1,(now-t0)/dur);
-    window.scrollTo(0,ini+dist*ease(p));
-    if(p<1)rolando=requestAnimationFrame(quadro);else{rolando=null;if(fim)fim();}
-  };
-  rolando=requestAnimationFrame(quadro);
-}
-['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(rolando){cancelAnimationFrame(rolando);rolando=null;}},{passive:true}));
-document.querySelector('.pilula').addEventListener('click',e=>{
-  e.preventDefault();
-  const alvo=document.getElementById('trabalho');
-  rolarAte(alvo,()=>{const h=alvo.querySelector('.grupo h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},0);
-});
-const textos=[...document.querySelectorAll('.texto')];
-const colunas=[];
-textos.forEach(t=>{
-  const cab=document.createElement('div');cab.className='tcab';
-  cab.innerHTML='<h3></h3><p></p>';
-  cab.querySelector('h3').textContent=t.dataset.titulo;
-  cab.querySelector('p').textContent=t.dataset.sub;
-  t.prepend(cab);
-  const v=document.createElement('a');v.className='voltar';v.href='#';v.textContent='Voltar ao quadro';
-  t.append(v);
-  let col=colunas.find(c=>c.nome===t.dataset.col);
-  if(!col){col={nome:t.dataset.col,itens:[]};colunas.push(col);}
-  col.itens.push(t);
-});
-const trilho=document.getElementById('trilho');
-const montar=copia=>{
-  const jogo=document.createElement('div');jogo.className='jogo';
-  if(copia)jogo.setAttribute('aria-hidden','true');
-  colunas.forEach(c=>{
-    const div=document.createElement('div');div.className='coluna';
-    const h=document.createElement('h2');h.textContent=c.nome;div.append(h);
-    c.itens.forEach(t=>{
-      const b=document.createElement('button');b.type='button';b.className='card';
-      if(copia)b.tabIndex=-1;
-      b.innerHTML='<span class="ctit"></span><span class="cmais" aria-hidden="true">···</span><span class="csub"></span>'+(t.dataset.tag?'<span class="tags"><span class="tag l"></span></span>':'');
-      b.querySelector('.ctit').textContent=t.dataset.titulo;
-      b.querySelector('.csub').textContent=t.dataset.sub;
-      if(t.dataset.tag)b.querySelector('.tag.l').textContent=t.dataset.tag;
-      b.setAttribute('aria-label','Ir para o texto: '+t.dataset.titulo);
-      b.addEventListener('click',()=>{
-        rolarAte(t,()=>{t.classList.remove('alvo');void t.offsetWidth;t.classList.add('alvo');});
-      });
-      div.append(b);
-    });
-    jogo.append(div);
-  });
-  return jogo;
-};
-trilho.append(montar(false),montar(true));
-const faixa=document.querySelector('.faixa');
-let x=0,pausa=false,foco=false,arr=null,bloquearClique=false,ult=performance.now();
-const passo=t=>{
-  const dt=Math.min(64,t-ult);ult=t;
-  const meio=trilho.scrollWidth/2;
-  if(!pausa&&!foco&&!arr)x-=dt*0.045;
-  if(meio>0){while(x<=-meio)x+=meio;while(x>0)x-=meio;}
-  trilho.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
-  requestAnimationFrame(passo);
-};
-requestAnimationFrame(passo);
-faixa.addEventListener('mouseenter',()=>{pausa=true});
-faixa.addEventListener('mouseleave',()=>{pausa=false});
-faixa.addEventListener('focusin',()=>{foco=true});
-faixa.addEventListener('focusout',()=>{foco=false});
-faixa.addEventListener('pointerdown',e=>{if(e.button!==0)return;arr={x0:e.clientX,xi:x,moveu:false,id:e.pointerId};});
-faixa.addEventListener('pointermove',e=>{
-  if(!arr||e.pointerId!==arr.id)return;
-  const dx=e.clientX-arr.x0;
-  if(!arr.moveu&&Math.abs(dx)>6){arr.moveu=true;faixa.classList.add('arrastando');try{faixa.setPointerCapture(e.pointerId)}catch(_){}}
-  if(arr.moveu)x=arr.xi+dx;
-});
-const soltar=e=>{
-  if(!arr||e.pointerId!==arr.id)return;
-  if(arr.moveu){bloquearClique=true;setTimeout(()=>{bloquearClique=false},50);}
-  faixa.classList.remove('arrastando');arr=null;
-  if(e.pointerType!=='mouse')pausa=false;
-};
-faixa.addEventListener('pointerup',soltar);
-faixa.addEventListener('pointercancel',soltar);
-faixa.addEventListener('click',e=>{if(bloquearClique){e.stopPropagation();e.preventDefault();}},true);
-document.querySelectorAll('.voltar').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rolarAte(document.querySelector('.heroi'),null,0);}));
-}
-</script>
 </body>
 </html>

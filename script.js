@@ -1,28 +1,19 @@
-{
-const icones={
-livro:'<path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/>',
-igreja:'<path d="M12 2v4M10 4h4M5 21V11l7-5 7 5v10M10 21v-5h4v5M3 21h18"/>',
-balanca:'<path d="M12 3v17M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 20h8"/>',
-pena:'<path d="M20 4C11 4 5 10 4 20M20 4c0 8-6 12-12 12M15 9l-7 7"/>',
-lampada:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
-ampulheta:'<path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/>',
-brilho:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
-pessoa:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"/>',
-estrela:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-duas:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>',
-cruz:'<path d="M12 2v20M6 8h12"/>',
-navio:'<path d="M3 16l2 5h14l2-5zM12 3v13M12 4l7 9h-7M12 6l-5 7h5"/>',
-check:'<path d="M5 12l5 5 9-10"/>',
-lista:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'
-};
-const svgIcone=(nome,cor)=>{const escuro=cor==='#f5b800';return `<svg viewBox="0 0 24 24" fill="none" stroke="${escuro?'#2a2100':'#fff'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icones[nome]||icones.livro}</svg>`;};
+/* marca as animações antes da página aparecer; o resto espera o HTML */
+document.documentElement.classList.add('anim');
+document.addEventListener('DOMContentLoaded',()=>{
+const raiz=document.documentElement;
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouseFino=matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+
+/* ---------- rolagem suave ---------- */
 let rolando=null;
 function rolarAte(el,fim,margem=24){
   if(rolando)cancelAnimationFrame(rolando);
   const ini=window.scrollY;
   const alvo=Math.max(0,Math.min(el.getBoundingClientRect().top+ini-margem,document.documentElement.scrollHeight-innerHeight));
   const dist=alvo-ini;
-  const dur=Math.min(1600,Math.max(700,Math.abs(dist)*0.9));
+  const dur=reduz?Math.min(700,Math.max(300,Math.abs(dist)*0.3)):Math.min(1600,Math.max(700,Math.abs(dist)*0.9));
   const t0=performance.now();
   const ease=p=>p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
   const quadro=now=>{
@@ -33,43 +24,71 @@ function rolarAte(el,fim,margem=24){
   rolando=requestAnimationFrame(quadro);
 }
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(rolando){cancelAnimationFrame(rolando);rolando=null;}},{passive:true}));
+const piscar=t=>{t.classList.remove('alvo');void t.offsetWidth;t.classList.add('alvo');};
+const irPara=t=>rolarAte(t,()=>piscar(t));
+
 document.querySelector('.pilula').addEventListener('click',e=>{
   e.preventDefault();
   const alvo=document.getElementById('trabalho');
   rolarAte(alvo,()=>{const h=alvo.querySelector('.grupo h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},0);
 });
+document.querySelectorAll('.folha').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(!t)return;
+  e.preventDefault();irPara(t);
+}));
+
+/* ---------- numerais dos grupos ---------- */
+document.querySelectorAll('.ghead h2').forEach(h=>{
+  const n=h.firstChild;
+  if(!n||n.nodeType!==3)return;
+  const m=n.textContent.match(/^(\d+\.)\s/);
+  if(!m)return;
+  n.textContent=n.textContent.slice(m[0].length);
+  const s=document.createElement('span');s.className='num';s.textContent=m[1];
+  h.prepend(s,' ');
+});
+
+/* ---------- cabeçalhos dos textos + colunas do quadro ---------- */
 const textos=[...document.querySelectorAll('.texto')];
 const colunas=[];
+const reNum=/^(\d+(?:\.\d+)*\.?)\s+/;
 textos.forEach(t=>{
   const cab=document.createElement('div');cab.className='tcab';
-  cab.innerHTML='<h3></h3><p></p>';
-  cab.querySelector('h3').textContent=t.dataset.titulo;
-  cab.querySelector('p').textContent=t.dataset.sub;
+  const h3=document.createElement('h3');
+  const m=t.dataset.titulo.match(reNum);
+  if(m){const n=document.createElement('span');n.className='n';n.textContent=m[1];h3.append(n,' '+t.dataset.titulo.slice(m[0].length));}
+  else h3.textContent=t.dataset.titulo;
+  const p=document.createElement('p');p.textContent=t.dataset.sub;
+  cab.append(h3,p);
   t.prepend(cab);
-  const v=document.createElement('a');v.className='voltar';v.href='#';v.textContent='Voltar ao quadro';
+  const v=document.createElement('a');v.className='voltar';v.href='#quadro';v.textContent='Voltar ao quadro';
   t.append(v);
   let col=colunas.find(c=>c.nome===t.dataset.col);
   if(!col){col={nome:t.dataset.col,itens:[]};colunas.push(col);}
   col.itens.push(t);
 });
+
+const giros=[-1.8,1.3,-.7,1.6,-1.2,.8,-1.5,.5,1.1,-.9,1.7,-.4,.9,-1.4];
 const trilho=document.getElementById('trilho');
 const montar=copia=>{
   const jogo=document.createElement('div');jogo.className='jogo';
   if(copia)jogo.setAttribute('aria-hidden','true');
-  colunas.forEach(c=>{
-    const div=document.createElement('div');div.className='coluna';
+  let k=0;
+  colunas.forEach((c,ci)=>{
+    const div=document.createElement('div');div.className='coluna rise';
+    div.style.setProperty('--d',(ci%4)*90+'ms');
     const h=document.createElement('h2');h.textContent=c.nome;div.append(h);
     c.itens.forEach(t=>{
       const b=document.createElement('button');b.type='button';b.className='card';
       if(copia)b.tabIndex=-1;
-      b.innerHTML='<span class="ctit"></span><span class="cmais" aria-hidden="true">···</span><span class="csub"></span>'+(t.dataset.tag?'<span class="tags"><span class="tag l"></span></span>':'');
+      b.style.setProperty('--r',giros[k++%giros.length]+'deg');
+      b.innerHTML='<span class="ctit"></span><span class="csub"></span>'+(t.dataset.tag?'<span class="tags"><span class="tag"></span></span>':'');
       b.querySelector('.ctit').textContent=t.dataset.titulo;
       b.querySelector('.csub').textContent=t.dataset.sub;
-      if(t.dataset.tag)b.querySelector('.tag.l').textContent=t.dataset.tag;
+      if(t.dataset.tag)b.querySelector('.tag').textContent=t.dataset.tag;
       b.setAttribute('aria-label','Ir para o texto: '+t.dataset.titulo);
-      b.addEventListener('click',()=>{
-        rolarAte(t,()=>{t.classList.remove('alvo');void t.offsetWidth;t.classList.add('alvo');});
-      });
+      b.addEventListener('click',()=>irPara(t));
       div.append(b);
     });
     jogo.append(div);
@@ -77,12 +96,15 @@ const montar=copia=>{
   return jogo;
 };
 trilho.append(montar(false),montar(true));
+
+/* ---------- o quadro desliza ---------- */
 const faixa=document.querySelector('.faixa');
+const vel=reduz?0.02:0.045;
 let x=0,pausa=false,foco=false,arr=null,bloquearClique=false,ult=performance.now();
 const passo=t=>{
   const dt=Math.min(64,t-ult);ult=t;
   const meio=trilho.scrollWidth/2;
-  if(!pausa&&!foco&&!arr)x-=dt*0.045;
+  if(!pausa&&!foco&&!arr)x-=dt*vel;
   if(meio>0){while(x<=-meio)x+=meio;while(x>0)x-=meio;}
   trilho.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
   requestAnimationFrame(passo);
@@ -108,5 +130,113 @@ const soltar=e=>{
 faixa.addEventListener('pointerup',soltar);
 faixa.addEventListener('pointercancel',soltar);
 faixa.addEventListener('click',e=>{if(bloquearClique){e.stopPropagation();e.preventDefault();}},true);
-document.querySelectorAll('.voltar').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rolarAte(document.querySelector('.heroi'),null,0);}));
+const quadroEl=document.getElementById('quadro');
+document.querySelectorAll('.voltar').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rolarAte(quadroEl,null,0);}));
+
+/* ---------- versos: máscara + família de rimas ---------- */
+const esquema='ABBAABBACDECDE';
+document.querySelectorAll('.poema').forEach(bq=>{
+  let n=0;const versos=[];
+  bq.querySelectorAll('p').forEach(p=>{
+    const linhas=[[]];
+    [...p.childNodes].forEach(nd=>{if(nd.nodeName==='BR')linhas.push([]);else linhas[linhas.length-1].push(nd);});
+    p.textContent='';
+    linhas.forEach(nodes=>{
+      const txt=nodes.map(nd=>nd.textContent).join('');
+      if(!txt.trim())return;
+      const v=document.createElement('span');v.className='verso';
+      const vi=document.createElement('span');vi.className='vi';
+      const m=txt.match(/^(.*?)([A-Za-zÀ-ÖØ-öø-ÿ]+)([^A-Za-zÀ-ÖØ-öø-ÿ]*)$/);
+      if(m){const r=document.createElement('span');r.className='rima';r.textContent=m[2];vi.append(m[1],r,m[3]);}
+      else vi.textContent=txt;
+      v.dataset.r=esquema[n]||'';
+      v.style.setProperty('--i',n);
+      v.append(vi);p.append(v);versos.push(v);n++;
+    });
+  });
+  let fixa=null;
+  const marcar=r=>{
+    bq.classList.toggle('foco',!!r);
+    versos.forEach(v=>v.classList.toggle('par',!!r&&v.dataset.r===r));
+  };
+  bq.addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse')return;
+    const v=e.target.closest('.verso');if(v)marcar(v.dataset.r);
+  });
+  bq.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')marcar(fixa);});
+  bq.addEventListener('click',e=>{
+    const v=e.target.closest('.verso');
+    if(!v||!v.dataset.r)return;
+    fixa=fixa===v.dataset.r?null:v.dataset.r;marcar(fixa);
+  });
+});
+
+/* ---------- escansão sílaba por sílaba ---------- */
+document.querySelectorAll('.esc').forEach(esc=>{
+  const nos=[...esc.childNodes];esc.textContent='';let i=0;
+  nos.forEach(nd=>{
+    if(nd.nodeType===3){
+      nd.textContent.split(/(\s*\/\s*)/).forEach(parte=>{
+        if(!parte)return;
+        const s=document.createElement('span');
+        if(/^\s*\/\s*$/.test(parte))s.className='bar';
+        else{s.className='sil';s.style.setProperty('--i',i++);}
+        s.textContent=parte;esc.append(s);
+      });
+    }else{
+      const s=document.createElement('span');s.className='sil forte';s.style.setProperty('--i',i++);
+      s.append(nd);esc.append(s);
+    }
+  });
+});
+
+/* ---------- entradas ---------- */
+const marcarRise=(sel,passoMs=0)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rise');if(passoMs)el.style.setProperty('--d',i*passoMs+'ms');});
+document.querySelectorAll('.ghead').forEach(g=>[...g.children].forEach((el,i)=>{el.classList.add('rise');el.style.setProperty('--d',i*90+'ms');}));
+marcarRise('.texto:not(.obra) .tcab, .texto:not(.obra) .corpo>*, .voltar, .obra .tcab, .obra .analise>*');
+[['.marca',0],['.sub',360],['.pilula',460],['.dica',200]].forEach(([s,d])=>{const el=document.querySelector(s);if(el){el.classList.add('rise');el.style.setProperty('--d',d+'ms');}});
+
+const alvosIO=document.querySelectorAll('.rise,.poema,.esc');
+const observar=()=>{
+  if(!('IntersectionObserver' in window)){alvosIO.forEach(el=>el.classList.add('in'));return;}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+  }),{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  alvosIO.forEach(el=>io.observe(el));
+};
+let iniciado=false;
+const iniciar=()=>{if(iniciado)return;iniciado=true;raiz.classList.add('pronto');observar();};
+const fontes=document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,700))]):Promise.resolve();
+fontes.then(()=>requestAnimationFrame(iniciar));
+setTimeout(iniciar,1500);
+
+/* ---------- folhas seguem o cursor ---------- */
+const heroi=document.querySelector('.heroi');
+const tilts=[...document.querySelectorAll('.tilt')];
+if(!reduz&&mouseFino&&heroi){
+  let ultimo=null,rafTilt=null;
+  heroi.addEventListener('pointermove',e=>{
+    ultimo=e;
+    if(rafTilt)return;
+    rafTilt=requestAnimationFrame(()=>{
+      rafTilt=null;
+      const r=heroi.getBoundingClientRect();
+      const nx=(ultimo.clientX-r.left)/r.width-.5,ny=(ultimo.clientY-r.top)/r.height-.5;
+      tilts.forEach((t,i)=>{const k=i?1.25:1;t.style.transform='perspective(1250px) rotateY('+(nx*18*k).toFixed(2)+'deg) rotateX('+(-ny*14*k).toFixed(2)+'deg)';});
+    });
+  });
+  heroi.addEventListener('pointerleave',()=>tilts.forEach(t=>{t.style.transform='';}));
 }
+
+/* ---------- barra de leitura ---------- */
+const barra=document.querySelector('.progresso span');
+let agendado=false;
+const medir=()=>{
+  agendado=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  barra.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0).toFixed(4)+')';
+};
+addEventListener('scroll',()=>{if(!agendado){agendado=true;requestAnimationFrame(medir);}},{passive:true});
+addEventListener('resize',medir);
+medir();
+});
