@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poesia de Gregório de Matos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE clean app-like landing page, as in the person's reference
+   IDEA a study planner board: each part of the work is a task card in a column
+   PICTURE columns of white cards gliding sideways in an endless loop
+   COLOUR near-black ground with a teal-green glow, white cards, bright square icons, lavender pills
+   TYPE Inter throughout, Lora italic for the poems
+   LAYOUT centred title and pill button, card board under it, full texts in white panels below; one column on phones */
+:root{color-scheme:dark;--bg:#040807;--verde:#0f7a6c;--verde2:#0b5a50;--ink:#14191a;--cinza:#5f6b6a;--borda:#e7ecea;--lilas:#efeaff;--lilas-t:#5b3fd1;--claro:#e9f3f1;--fraco:#9fbab5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.6 'Inter',system-ui,sans-serif;overflow-x:clip}
+.brilho{background:radial-gradient(120% 80% at 50% 0%,#12806f 0%,#0c5f54 30%,#073c35 52%,var(--bg) 82%)}
+a{color:inherit}
+.barra{display:flex;align-items:center;gap:10px;padding:16px max(4vw,16px);font-weight:500;font-size:16px}
+.barra svg{width:20px;height:20px}
+.heroi{text-align:center;padding:clamp(36px,7vw,80px) max(4vw,16px) 36px}
+.heroi .logo{width:44px;height:44px;margin:0 auto 18px;display:block}
+h1{font:600 clamp(38px,6.4vw,64px)/1.05 'Inter',sans-serif;letter-spacing:-.025em;margin:0 auto 14px;max-width:16ch;text-wrap:balance}
+.sub{margin:0 auto 26px;max-width:52ch;color:#d4ece7;font-size:17px}
+.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#fff;color:#0d1211;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 6px 18px -8px rgb(0 0 0 / .5)}
+.pilula:hover{background:#eef6f4}
+.pilula:focus-visible,.card:focus-visible{outline:3px solid #7ff0d8;outline-offset:3px}
+.quadro{padding-bottom:28px}
+.faixa{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.faixa{touch-action:pan-y;cursor:grab}
+.faixa.arrastando{cursor:grabbing}
+.trilho{display:flex;width:max-content;will-change:transform}
+.jogo{display:flex;gap:16px;padding-right:16px;align-items:flex-start}
+.coluna{width:256px;flex:none;background:rgb(255 255 255 / .09);border:1px solid rgb(255 255 255 / .08);border-radius:14px;padding:10px;display:grid;gap:10px}
+.coluna h2{margin:2px 4px 0;font-size:14px;font-weight:500;color:#cfe7e2}
+.card{appearance:none;border:0;text-align:left;font:inherit;width:100%;cursor:pointer;background:#fff;color:var(--ink);border-radius:12px;padding:12px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:2px 10px;box-shadow:0 1px 2px rgb(0 0 0 / .18);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px rgb(0 0 0 / .5)}
+.ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;grid-row:1/3}
+.ico svg{width:17px;height:17px}
+.cmais{grid-column:2;grid-row:1;color:#9aa5a3;font-size:16px;line-height:1;letter-spacing:1px}
+.ctit{grid-column:1;font-weight:600;font-size:15px;line-height:1.25;margin-top:2px}
+.csub{grid-column:1/3;font-size:13px;line-height:1.35;color:var(--cinza)}
+.tags{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;font-weight:500;line-height:1;padding:6px 10px;border-radius:999px;background:var(--lilas);color:var(--lilas-t);white-space:nowrap}
+.tag.v{background:#e3f6ee;color:#0d7a52}
+.tag.l{background:#fff1e6;color:#b4520e}
+.dica{text-align:center;margin:16px 0 0;font-size:15px;color:var(--fraco);padding-inline:16px}
+.trabalho{padding:clamp(40px,6vw,80px) max(4vw,16px) 40px}
+.grupo{max-width:880px;margin:0 auto clamp(36px,5vw,60px)}
+.grupo>h2{font:600 clamp(28px,3.6vw,38px)/1.1 'Inter',sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.grupo>h2:focus{outline:none}
+.grupo>.deck{margin:0 0 20px;color:var(--fraco)}
+.texto{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3.6vw,34px);margin-bottom:16px;scroll-margin-top:24px}
+.texto.alvo{animation:alvo 1.6s ease}
+@keyframes alvo{0%{box-shadow:0 0 0 0 rgb(127 240 216 / .9)}30%{box-shadow:0 0 0 6px rgb(127 240 216 / .7)}100%{box-shadow:0 0 0 0 rgb(127 240 216 / 0)}}
+.tcab{margin-bottom:6px}
+.tcab h3{margin:0 0 2px;font-size:clamp(21px,2.6vw,26px);line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.tcab p{margin:0;font-size:15px;color:var(--cinza)}
+.corpo p{margin:.85em 0}
+.corpo h4{font-size:19px;font-weight:600;margin:1.4em 0 .2em;color:#0b5a50}
+.corpo>*{max-width:68ch}
+.duas{display:grid;gap:4px 36px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.duas>*{max-width:none}
+.poema{margin:1em 0;padding:16px 18px;background:var(--claro);border-radius:12px;font:italic 18px/1.6 'Lora',Georgia,serif}
+.poema p{margin:0 0 .9em}
+.poema p:last-child{margin:0}
+.fonte,.vocab{font-size:15px;color:var(--cinza)}
+.esc{font-size:17px;word-spacing:.2em;padding:8px 12px;background:var(--claro);border-radius:8px;overflow-wrap:anywhere}
+.ref p{padding-left:1.4em;text-indent:-1.4em;overflow-wrap:anywhere;font-size:16px}
+.ref a{color:#0b5a50}
+.voltar{display:inline-block;margin-top:14px;font-size:15px;color:#0b5a50;font-weight:500}
+footer{border-top:1px solid rgb(255 255 255 / .1);padding:24px max(4vw,16px) 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;color:var(--fraco);font-size:15px;max-width:1240px;margin:0 auto}
+footer p{margin:0}
+@media(max-width:760px){.duas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.coluna{width:232px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="brilho">
+<header class="barra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></svg>Gregório de Matos</header>
+
+<section class="heroi">
+<svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></svg>
+<h1>A poesia de Gregório de Matos</h1>
+<p class="sub">Trabalho de pesquisa sobre o maior poeta do Barroco brasileiro, com a análise de um soneto religioso e de um satírico.</p>
+<a class="pilula" href="#trabalho">Começar a leitura</a>
+</section>
+
+<div class="quadro">
+<div class="faixa"><div class="trilho" id="trilho"></div></div>
+<p class="dica">Passe o mouse para pausar ou arraste para os lados. Clique num card para ir direto ao texto.</p>
+</div>
+</div>
+
+<main class="trabalho" id="trabalho">
+
+<div class="grupo">
+<h2>Introdução e contexto</h2>
+<p class="deck">Quem foi o poeta e como era o Brasil na época.</p>
+<article class="texto" id="introducao" data-col="Abertura" data-titulo="Introdução" data-sub="Quem foi o poeta e o que vem aqui" data-icone="livro" data-cor="#16a36a">
+<div class="corpo">
+<p>Gregório de Matos nasceu em Salvador, nos anos 1600, e é considerado o primeiro grande poeta do Brasil. Escreveu poemas de amor, poemas religiosos e sátiras sobre a Bahia da época. Nada disso saiu em livro enquanto ele estava vivo. Os versos passavam de mão em mão, copiados em folhas soltas.</p>
+<p>Neste trabalho eu explico como era o Brasil no tempo do Barroco e quais são as marcas desse estilo. Depois conto a vida do poeta e analiso dois poemas dele, um religioso e um satírico.</p>
+</div>
+</article>
+<article class="texto" id="contexto" data-col="Abertura" data-titulo="1. Contexto histórico do Barroco no Brasil" data-sub="Açúcar, Igreja e uma colônia bagunçada" data-icone="igreja" data-cor="#111">
+<div class="corpo">
+<p>O Barroco no Brasil começou no período colonial, de 1601 até o século XVIII (mais especificamente até 1768). O ponto de partida é um poema chamado <i>Prosopopeia</i>, de Bento Teixeira, que saiu em 1601. O Brasil ainda era colônia de Portugal.</p>
+<p>O dinheiro vinha do açúcar. Os engenhos ficavam no Nordeste, então a Bahia era o centro de tudo e Salvador era a capital. Quem trabalhava de verdade nos engenhos eram os africanos escravizados. Era uma sociedade bem injusta: poucos mandavam e tinham muito, e a maioria não tinha nada.</p>
+<p>A Igreja mandava bastante também. Na Europa, ela tinha perdido muita gente para os protestantes e resolveu reagir. Essa reação ficou conhecida como Contrarreforma. Aqui no Brasil dava para ver isso nos jesuítas, que catequizavam os indígenas e cuidavam das escolas. E tinha a Inquisição, que de vez em quando mandava gente para vigiar a fé dos moradores.</p>
+<p>Na política, a coisa também estava bagunçada. De 1580 a 1640, Portugal ficou nas mãos da Espanha (União Ibérica). Os holandeses aproveitaram e invadiram um pedaço do Nordeste. Mais para o fim do século XVII o açúcar entrou em crise e acharam ouro em Minas Gerais. Por isso o Barroco do século XVIII aparece mais lá, nas igrejas e nas esculturas do Aleijadinho.</p>
+</div>
+</article>
+</div>
+
+<div class="grupo">
+<h2>2. Características do Barroco</h2>
+<p class="deck">O Barroco é o estilo do conflito e do exagero. Dá para reconhecer por algumas marcas.</p>
+<article class="texto" id="dualismo" data-col="Características" data-titulo="Dualismo" data-sub="Ideias opostas brigando no texto" data-icone="balanca" data-cor="#7c4dff">
+<div class="corpo">
+<p>São ideias opostas brigando no mesmo texto. Fé contra razão, corpo contra alma, pecado contra perdão. A pessoa quer curtir a vida e ao mesmo tempo sente culpa.</p>
+<p>No soneto “A Jesus Cristo Nosso Senhor”, o eu lírico começa assim: “Pequei, Senhor”. Logo depois já está pedindo perdão.</p>
+</div>
+</article>
+<article class="texto" id="cultismo" data-col="Características" data-titulo="Cultismo" data-sub="O jogo com as palavras" data-icone="pena" data-cor="#ff6a1a">
+<div class="corpo">
+<p>É brincar com as palavras. O escritor enfeita o texto, inverte a ordem das frases, usa muita figura de linguagem. Também chamam de gongorismo, por causa de um poeta espanhol, Luís de Góngora.</p>
+<p>Um exemplo do próprio Gregório, no soneto sobre a Bahia: “A mim foi-me trocando, e tem trocado, / Tanto negócio e tanto negociante”. Repare como as palavras se repetem com pequenas mudanças.</p>
+</div>
+</article>
+<article class="texto" id="conceptismo" data-col="Características" data-titulo="Conceptismo" data-sub="O jogo com as ideias" data-icone="lampada" data-cor="#f5b800">
+<div class="corpo">
+<p>Aqui a brincadeira é com as ideias. O autor monta um raciocínio para convencer quem lê, quase como um advogado. O outro nome é quevedismo, do espanhol Francisco de Quevedo.</p>
+<p>No Brasil, quem mais fez isso foi o Padre Antônio Vieira, nos sermões. Gregório também usa, quando tenta convencer Deus: “Porque, quanto mais tenho delinquido, / Vos tenho a perdoar mais empenhado”.</p>
+</div>
+</article>
+<article class="texto" id="vida-rapida" data-col="Mais características" data-titulo="A vida passa rápido" data-sub="Beleza e juventude acabam" data-icone="ampulheta" data-cor="#2f6bff">
+<div class="corpo">
+<p>Os barrocos viviam lembrando que a beleza e a juventude acabam. Daí vem o <i>carpe diem</i>, que quer dizer “aproveite o dia”.</p>
+<p>Gregório escreveu isso para uma moça chamada Maria: “Goza, goza da flor da mocidade, / Que o tempo trota a toda ligeireza”.</p>
+</div>
+</article>
+<article class="texto" id="figuras" data-col="Mais características" data-titulo="Figuras de linguagem" data-sub="Antítese, paradoxo e companhia" data-icone="brilho" data-cor="#e04f9d">
+<div class="corpo">
+<p>Tem muita. A antítese junta palavras de sentido contrário. O paradoxo junta ideias que parecem não combinar. A metáfora compara sem usar “como”. A hipérbole exagera.</p>
+<p>E o hipérbato troca a ordem normal da frase, o que às vezes deixa o verso difícil de entender na primeira leitura.</p>
+</div>
+</article>
+</div>
+
+<div class="grupo">
+<h2>3. Gregório de Matos, o “Boca do Inferno”</h2>
+<p class="deck">Da Bahia para Coimbra, de volta a Salvador, depois Angola e Recife.</p>
+<article class="texto" id="vida" data-col="O poeta" data-titulo="A vida do poeta" data-sub="Juiz, advogado e poeta temido" data-icone="pessoa" data-cor="#0f8f7f">
+<div class="corpo">
+<p>Gregório de Matos Guerra nasceu em Salvador, numa família rica. O pai era um fidalgo português, dono de engenho, e a mãe era baiana. O ano não é certo. A maioria das fontes fala em 1636, mas o Jornal da USP traz 1633.</p>
+<p>Estudou no Colégio dos Jesuítas e em 1652 foi para Portugal. Fez Direito na Universidade de Coimbra, se formou em 1661 e virou juiz. Trabalhou em Alcácer do Sal e depois em Lisboa. Ficou uns trinta anos por lá.</p>
+<p>Voltou para a Bahia no começo da década de 1680. O arcebispo deu a ele dois cargos na Sé, vigário-geral e tesoureiro-mor, mesmo ele não sendo padre. Durou pouco. Ele não quis se ordenar nem usar batina e perdeu os cargos. Abriu um escritório de advogado, casou com Maria dos Povos e teve um filho.</p>
+<p>Foi nessa fase que as sátiras ficaram famosas, e com elas veio o apelido de “Boca do Inferno”. Ele não perdoava ninguém: governador, padre, comerciante, fidalgo, gente do povo. Usava ironia, palavras pesadas e até palavrão. Claro que arrumou um monte de inimigos.</p>
+<p>Em 1694 foi mandado para Angola como castigo (isso se chamava degredo). Lá ajudou o governo e, como recompensa, pôde voltar ao Brasil. Só que proibido de pisar na Bahia e de escrever sátiras. Foi morar no Recife e morreu pouco depois, em 1696 segundo a maioria das fontes, de uma febre que pegou na África.</p>
+</div>
+</article>
+<article class="texto" id="importancia" data-col="O poeta" data-titulo="Por que ele é importante?" data-sub="O primeiro grande poeta do Brasil" data-icone="estrela" data-cor="#f5b800">
+<div class="corpo">
+<p>Muitos estudiosos dizem que ele foi o primeiro grande poeta do Brasil. Ele colocou nos versos a vida daqui: a cidade, os costumes, os problemas, o jeito de falar do povo. Até palavras indígenas e africanas aparecem nos poemas. Hoje ele é patrono da cadeira 16 da Academia Brasileira de Letras.</p>
+<p>Um detalhe curioso: ele nunca publicou um livro. Naquele tempo livro era caro e pouca gente sabia ler. Os poemas eram copiados à mão, às vezes pregados na porta das igrejas, e alguém lia em voz alta para os outros. Depois essas folhas foram costuradas em cadernos chamados códices. Por isso ninguém tem certeza se tudo o que leva o nome dele é dele mesmo.</p>
+<p>A Academia Brasileira de Letras juntou a obra em seis volumes, entre 1923 e 1933, e em 1968 saiu uma edição maior, em sete volumes, organizada por James Amado. Costumam dividir os poemas em três tipos: líricos (de amor), religiosos e satíricos.</p>
+</div>
+</article>
+</div>
+
+<div class="grupo">
+<h2>4. Poesia religiosa e poesia satírica</h2>
+<p class="deck">Dois lados do mesmo poeta, e um soneto de cada um, transcrito e analisado.</p>
+<article class="texto" id="vertentes" data-col="Os poemas" data-titulo="4.1 As duas vertentes" data-sub="O poeta que xinga e o que reza" data-icone="duas" data-cor="#7c4dff">
+<div class="corpo">
+<p><b>Poesia religiosa.</b> Aqui o eu lírico fala direto com Deus ou com Jesus. Ele sabe que pecou, sente culpa e pede perdão. O tom é sério. Mas ele não fica só chorando. Ele argumenta, tenta convencer Deus, e usa histórias da Bíblia para isso.</p>
+<p><b>Poesia satírica.</b> Foi essa que deu o apelido. Ele critica a Bahia inteira: governante corrupto, padre falso, comerciante ganancioso, morador fofoqueiro. O tom é de deboche e a linguagem fica mais perto da fala comum.</p>
+<p>Parece coisa de dois poetas diferentes, não parece? Mas é o mesmo homem. Xinga a cidade num poema e se ajoelha no outro. Isso é bem barroco.</p>
+</div>
+</article>
+<article class="texto" id="poema-religioso" data-col="Os poemas" data-titulo="4.2 “A Jesus Cristo Nosso Senhor”" data-sub="Soneto religioso, com análise" data-icone="cruz" data-cor="#e5484d" data-tag="Poema">
+<div class="corpo duas">
+<div>
+<blockquote class="poema">
+<p>Pequei, Senhor; mas não porque hei pecado,<br>Da vossa alta clemência me despido;<br>Porque, quanto mais tenho delinquido,<br>Vos tenho a perdoar mais empenhado.</p>
+<p>Se basta a vos irar tanto pecado,<br>A abrandar-vos sobeja um só gemido:<br>Que a mesma culpa, que vos há ofendido,<br>Vos tem para o perdão lisonjeado.</p>
+<p>Se uma ovelha perdida e já cobrada<br>Glória tal e prazer tão repentino<br>Vos deu, como afirmais na sacra história,</p>
+<p>Eu sou, Senhor, a ovelha desgarrada,<br>Cobrai-a; e não queirais, pastor divino,<br>Perder na vossa ovelha a vossa glória.</p>
+</blockquote>
+<p class="fonte">(MATOS, Gregório de. <i>Obra poética</i>. 3. ed. Rio de Janeiro: Record, 1992.)</p>
+<p class="vocab">Vocabulário: <i>me despido</i> = me despeço, me afasto; <i>delinquido</i> = pecado, errado; <i>sobeja</i> = sobra, é mais que suficiente; <i>cobrada</i> = recuperada.</p>
+</div>
+<div>
+<h4>Aspectos temáticos</h4>
+<p>O poema fala de pecado e de perdão. O eu lírico admite que pecou, mas avisa que não vai desistir da misericórdia de Deus. Ele sente culpa e arrependimento. Só que também está confiante. O raciocínio dele é esperto: quanto maior o pecado, mais Deus pode mostrar que é bom. No fim ele vai mais longe e diz que, se não for perdoado, quem perde a glória é o próprio Deus. É humilde e atrevido ao mesmo tempo. A visão de mundo é a de alguém religioso, que acredita que só Deus pode salvar.</p>
+<h4>Aspectos formais</h4>
+<p>É um soneto. Tem 14 versos: dois quartetos (estrofes de quatro versos) e dois tercetos (de três). Cada verso tem dez sílabas poéticas, ou seja, são decassílabos. Contei o primeiro:</p>
+<p class="esc">Pe / quei, / Se / nhor; / mas / não / por / que hei / pe / <b>ca</b> / do</p>
+<p>(a contagem para na última sílaba forte, que aqui é o “ca”)</p>
+<p>Nos quartetos, a rima é ABBA ABBA: pecado, despido, delinquido, empenhado. Nos tercetos muda para CDE CDE: cobrada, repentino, história e depois desgarrada, divino, glória.</p>
+<p>Sobre as figuras de linguagem, a antítese aparece várias vezes. “Irar” contra “abrandar”, “tanto pecado” contra “um só gemido”, “perdida” contra “cobrada”. O paradoxo está na segunda estrofe: a culpa devia afastar o perdão, mas é ela que atrai. O verso diz “Que a mesma culpa, que vos há ofendido, / Vos tem para o perdão lisonjeado”. Tem metáfora também. O eu lírico se chama de “ovelha desgarrada” e chama Cristo de “pastor divino”, por causa da parábola da ovelha perdida, que está na Bíblia (a “sacra história”). E tem hipérbato. Em “Da vossa alta clemência me despido”, o normal seria “me despido da vossa alta clemência”.</p>
+<h4>Relação com o Barroco</h4>
+<p>O dualismo está no poema inteiro, na briga entre pecado e perdão. Já começa com “Pequei, Senhor”. Mas o que mais chama atenção é o conceptismo. O poema é montado como um argumento, cheio de “porque” e “se”. Primeiro vem a ideia: “quanto mais tenho delinquido, / Vos tenho a perdoar mais empenhado”. Depois o exemplo da ovelha. No final, o pedido: “Cobrai-a”. O tema da culpa e da salvação tem tudo a ver com a religião da época da Contrarreforma.</p>
+</div>
+</div>
+</article>
+<article class="texto" id="poema-satirico" data-col="Os poemas" data-titulo="4.3 “À cidade da Bahia”" data-sub="Soneto satírico, com análise" data-icone="navio" data-cor="#ff6a1a" data-tag="Poema">
+<div class="corpo duas">
+<div>
+<blockquote class="poema">
+<p>Triste Bahia! ó quão dessemelhante<br>Estás e estou do nosso antigo estado!<br>Pobre te vejo a ti, tu a mi empenhado,<br>Rica te vi eu já, tu a mi abundante.</p>
+<p>A ti trocou-te a máquina mercante,<br>Que em tua larga barra tem entrado,<br>A mim foi-me trocando, e tem trocado,<br>Tanto negócio e tanto negociante.</p>
+<p>Deste em dar tanto açúcar excelente<br>Pelas drogas inúteis, que abelhuda<br>Simples aceitas do sagaz Brichote.</p>
+<p>Oh se quisera Deus que de repente<br>Um dia amanheceras tão sisuda<br>Que fora de algodão o teu capote!</p>
+</blockquote>
+<p class="fonte">(MATOS, Gregório de. <i>Obra poética</i>. 3. ed. Rio de Janeiro: Record, 1992.)</p>
+<p class="vocab">Vocabulário: <i>dessemelhante</i> = diferente; <i>empenhado</i> = endividado; <i>máquina mercante</i> = os navios e o comércio; <i>barra</i> = entrada do porto; <i>drogas inúteis</i> = mercadorias sem valor, bugigangas; <i>abelhuda</i> = curiosa; <i>simples</i> = ingênua; <i>Brichote</i> = jeito de zombar do estrangeiro, principalmente do inglês; <i>sisuda</i> = séria, ajuizada; <i>capote</i> = casaco.</p>
+</div>
+<div>
+<h4>Aspectos temáticos</h4>
+<p>O poema fala da Bahia que ficou pobre. O eu lírico conversa com a cidade como se ela fosse uma pessoa. Compara o antes e o depois: os dois eram ricos, agora os dois estão mal. De quem é a culpa? Para ele, do comércio com os estrangeiros. A Bahia entrega açúcar bom e recebe bugiganga em troca, porque se deixa enganar. Dá para sentir tristeza, saudade e raiva no texto. No último terceto ele faz um desejo: que a cidade crie juízo e passe a usar um capote de algodão, quer dizer, que viva de um jeito simples, sem luxo importado. É uma visão pessimista. Para ele, antes era melhor, e os comerciantes estragaram tudo.</p>
+<h4>Aspectos formais</h4>
+<p>Outro soneto, com dois quartetos e dois tercetos. Os versos também são decassílabos:</p>
+<p class="esc">Tris / te / Ba / hi / a! ó / quão / des / se / me / <b>lhan</b> / te</p>
+<p>As rimas seguem o mesmo esquema do outro poema. ABBA ABBA nos quartetos (dessemelhante, estado, empenhado, abundante) e CDE CDE nos tercetos (excelente, abelhuda, Brichote e depois repente, sisuda, capote).</p>
+<p>Logo no começo tem apóstrofe, que é quando o poeta chama alguém: “Triste Bahia!”. Junto vem a personificação, porque a cidade é tratada como gente. Ela é “abelhuda”, é “simples” e podia ser “sisuda”. A antítese está nos versos 3 e 4, um contra o outro: “pobre” e “rica”, “empenhado” e “abundante”, “vejo” e “vi”. “Máquina mercante” é uma metáfora para os navios e o comércio que entram no porto. O capote de algodão é outra, para a vida simples. Hipérbato também aparece. “Rica te vi eu já” seria, na ordem normal, “eu já te vi rica”. E ele repete palavras parecidas de propósito: trocou, trocando, trocado, negócio, negociante.</p>
+<h4>Relação com o Barroco</h4>
+<p>O dualismo está no contraste entre passado e presente, riqueza e pobreza: “Pobre te vejo a ti” e “Rica te vi eu já”. O cultismo aparece no jogo de palavras e nas frases invertidas, como em “foi-me trocando, e tem trocado, / Tanto negócio e tanto negociante”. Tem ainda aquela ideia barroca de que tudo muda e se perde. Está no começo: “ó quão dessemelhante / Estás e estou do nosso antigo estado!”. E é uma sátira típica do Boca do Inferno. Ele critica a colônia sem medo e ainda zomba do estrangeiro com o apelido “Brichote”.</p>
+</div>
+</div>
+</article>
+</div>
+
+<div class="grupo">
+<h2>Conclusão e referências</h2>
+<p class="deck">O que a pesquisa mostrou e onde as informações foram buscadas.</p>
+<article class="texto" id="conclusao" data-col="Fechamento" data-titulo="Conclusão" data-sub="O que a pesquisa mostrou" data-icone="check" data-cor="#16a36a">
+<div class="corpo">
+<p>Fazendo esta pesquisa, entendi por que Gregório de Matos é o nome mais lembrado do Barroco brasileiro. Os poemas dele mostram uma época em que as pessoas viviam divididas entre a fé e a vontade de aproveitar a vida. Mostram também a Bahia dos anos 1600, rica por causa do açúcar e cheia de problemas.</p>
+<p>O que mais me chamou atenção foi a diferença entre os dois poemas. Num ele pede perdão a Deus. No outro, reclama da cidade. Mesmo assim, os dois são sonetos e usam as mesmas figuras de linguagem. O poeta religioso e o satírico são a mesma pessoa.</p>
+</div>
+</article>
+<article class="texto" id="referencias" data-col="Fechamento" data-titulo="Referências" data-sub="As fontes consultadas" data-icone="lista" data-cor="#111">
+<div class="corpo ref">
+<p>COSTA, Claudia. “Para entender a poesia de Gregório de Matos, é preciso saber quem foi ele”. <b>Jornal da USP</b>, São Paulo, 4 out. 2019. Disponível em: <a href="https://jornal.usp.br/?p=275751">https://jornal.usp.br/?p=275751</a>. Acesso em: 13 nov. 2026.</p>
+<p>DIANA, Daniela. Gregório de Matos. <b>Toda Matéria</b>. Disponível em: <a href="https://www.todamateria.com.br/gregorio-de-matos/">https://www.todamateria.com.br/gregorio-de-matos/</a>. Acesso em: 11 nov. 2026.</p>
+<p>FRAZÃO, Dilva. Gregório de Matos. <b>eBiografia</b>. Disponível em: <a href="https://www.ebiografia.com/gregorio_matos/">https://www.ebiografia.com/gregorio_matos/</a>. Acesso em: 13 nov. 2026.</p>
+<p>JULIÃO, Rafael. Triste Bahia: Caetano Veloso e o caso Gregório de Matos. <b>Terceira Margem</b>, Rio de Janeiro, ano 21, n. 36, p. 165-198, jul./dez. 2017. Disponível em: <a href="https://revistas.ufrj.br/index.php/tm/article/view/17831/10820">https://revistas.ufrj.br/index.php/tm/article/view/17831</a>. Acesso em: 11 nov. 2026.</p>
+<p>MATOS, Gregório de. <b>Obra poética</b>. 3. ed. Rio de Janeiro: Record, 1992.</p>
+<p>OLIVEIRA, Louise. Barroco no Brasil: obras, autores, características e contexto. <b>Dicio</b>. Disponível em: <a href="https://www.dicio.com.br/barroco-no-brasil/">https://www.dicio.com.br/barroco-no-brasil/</a>. Acesso em: 11 nov. 2026.</p>
+</div>
+</article>
+</div>
+</main>
+
+
+<script>
+{
+const icones={
+livro:'<path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/>',
+igreja:'<path d="M12 2v4M10 4h4M5 21V11l7-5 7 5v10M10 21v-5h4v5M3 21h18"/>',
+balanca:'<path d="M12 3v17M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 20h8"/>',
+pena:'<path d="M20 4C11 4 5 10 4 20M20 4c0 8-6 12-12 12M15 9l-7 7"/>',
+lampada:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+ampulheta:'<path d="M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9"/>',
+brilho:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+pessoa:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6"/>',
+estrela:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+duas:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>',
+cruz:'<path d="M12 2v20M6 8h12"/>',
+navio:'<path d="M3 16l2 5h14l2-5zM12 3v13M12 4l7 9h-7M12 6l-5 7h5"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+lista:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'
+};
+const svgIcone=(nome,cor)=>{const escuro=cor==='#f5b800';return `<svg viewBox="0 0 24 24" fill="none" stroke="${escuro?'#2a2100':'#fff'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icones[nome]||icones.livro}</svg>`;};
+let rolando=null;
+function rolarAte(el,fim,margem=24){
+  if(rolando)cancelAnimationFrame(rolando);
+  const ini=window.scrollY;
+  const alvo=Math.max(0,Math.min(el.getBoundingClientRect().top+ini-margem,document.documentElement.scrollHeight-innerHeight));
+  const dist=alvo-ini;
+  const dur=Math.min(1600,Math.max(700,Math.abs(dist)*0.9));
+  const t0=performance.now();
+  const ease=p=>p<.5?4*p*p*p:1-((-2*p+2)**3)/2;
+  const quadro=now=>{
+    const p=Math.min(1,(now-t0)/dur);
+    window.scrollTo(0,ini+dist*ease(p));
+    if(p<1)rolando=requestAnimationFrame(quadro);else{rolando=null;if(fim)fim();}
+  };
+  rolando=requestAnimationFrame(quadro);
+}
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(rolando){cancelAnimationFrame(rolando);rolando=null;}},{passive:true}));
+document.querySelector('.pilula').addEventListener('click',e=>{
+  e.preventDefault();
+  const alvo=document.getElementById('trabalho');
+  rolarAte(alvo,()=>{const h=alvo.querySelector('.grupo h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}},0);
+});
+const textos=[...document.querySelectorAll('.texto')];
+const colunas=[];
+textos.forEach(t=>{
+  const cab=document.createElement('div');cab.className='tcab';
+  cab.innerHTML='<h3></h3><p></p>';
+  cab.querySelector('h3').textContent=t.dataset.titulo;
+  cab.querySelector('p').textContent=t.dataset.sub;
+  t.prepend(cab);
+  const v=document.createElement('a');v.className='voltar';v.href='#';v.textContent='Voltar ao quadro';
+  t.append(v);
+  let col=colunas.find(c=>c.nome===t.dataset.col);
+  if(!col){col={nome:t.dataset.col,itens:[]};colunas.push(col);}
+  col.itens.push(t);
+});
+const trilho=document.getElementById('trilho');
+const montar=copia=>{
+  const jogo=document.createElement('div');jogo.className='jogo';
+  if(copia)jogo.setAttribute('aria-hidden','true');
+  colunas.forEach(c=>{
+    const div=document.createElement('div');div.className='coluna';
+    const h=document.createElement('h2');h.textContent=c.nome;div.append(h);
+    c.itens.forEach(t=>{
+      const b=document.createElement('button');b.type='button';b.className='card';
+      if(copia)b.tabIndex=-1;
+      b.innerHTML='<span class="ctit"></span><span class="cmais" aria-hidden="true">···</span><span class="csub"></span>'+(t.dataset.tag?'<span class="tags"><span class="tag l"></span></span>':'');
+      b.querySelector('.ctit').textContent=t.dataset.titulo;
+      b.querySelector('.csub').textContent=t.dataset.sub;
+      if(t.dataset.tag)b.querySelector('.tag.l').textContent=t.dataset.tag;
+      b.setAttribute('aria-label','Ir para o texto: '+t.dataset.titulo);
+      b.addEventListener('click',()=>{
+        rolarAte(t,()=>{t.classList.remove('alvo');void t.offsetWidth;t.classList.add('alvo');});
+      });
+      div.append(b);
+    });
+    jogo.append(div);
+  });
+  return jogo;
+};
+trilho.append(montar(false),montar(true));
+const faixa=document.querySelector('.faixa');
+let x=0,pausa=false,foco=false,arr=null,bloquearClique=false,ult=performance.now();
+const passo=t=>{
+  const dt=Math.min(64,t-ult);ult=t;
+  const meio=trilho.scrollWidth/2;
+  if(!pausa&&!foco&&!arr)x-=dt*0.045;
+  if(meio>0){while(x<=-meio)x+=meio;while(x>0)x-=meio;}
+  trilho.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
+  requestAnimationFrame(passo);
+};
+requestAnimationFrame(passo);
+faixa.addEventListener('mouseenter',()=>{pausa=true});
+faixa.addEventListener('mouseleave',()=>{pausa=false});
+faixa.addEventListener('focusin',()=>{foco=true});
+faixa.addEventListener('focusout',()=>{foco=false});
+faixa.addEventListener('pointerdown',e=>{if(e.button!==0)return;arr={x0:e.clientX,xi:x,moveu:false,id:e.pointerId};});
+faixa.addEventListener('pointermove',e=>{
+  if(!arr||e.pointerId!==arr.id)return;
+  const dx=e.clientX-arr.x0;
+  if(!arr.moveu&&Math.abs(dx)>6){arr.moveu=true;faixa.classList.add('arrastando');try{faixa.setPointerCapture(e.pointerId)}catch(_){}}
+  if(arr.moveu)x=arr.xi+dx;
+});
+const soltar=e=>{
+  if(!arr||e.pointerId!==arr.id)return;
+  if(arr.moveu){bloquearClique=true;setTimeout(()=>{bloquearClique=false},50);}
+  faixa.classList.remove('arrastando');arr=null;
+  if(e.pointerType!=='mouse')pausa=false;
+};
+faixa.addEventListener('pointerup',soltar);
+faixa.addEventListener('pointercancel',soltar);
+faixa.addEventListener('click',e=>{if(bloquearClique){e.stopPropagation();e.preventDefault();}},true);
+document.querySelectorAll('.voltar').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rolarAte(document.querySelector('.heroi'),null,0);}));
+}
+</script>
+</body>
+</html>
